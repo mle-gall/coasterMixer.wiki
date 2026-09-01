@@ -27,6 +27,27 @@ Only the first spline of a Curve object is currently evaluated.
 
 Change **Orientation Frame** from **Z Up (Legacy)** to **Continuous Z Up** or **Minimum Twist**. If the flip occurs at the seam of a cyclic curve, also inspect **Bank Continuity** and the authored point tilts.
 
+## Cars face the wrong direction or axes
+
+- Choose the **Empty Axes** preset matching the imported rig’s forward/up convention.
+- Use **Flip Train** for the whole rig or **Reverse Forward Axis** for one attached mount.
+- If spacing looks correct along the route but couplers separate on tight curves, change **Car Mount Placement** to **Articulated**.
+- Use **Car Mount Height** for a shared vertical correction instead of moving every payload.
+
+## Wheel bones keep rotating or retain an angle
+
+- Confirm the binding points to the intended armature and bone collection.
+- Use one wheel bone per member of the selected collection and choose the correct local Euler axis.
+- Use **Invert** for mirrored wheel sets.
+- Changing/removing a managed binding removes its driver and restores its saved base rotation. If a bone still has a driver, verify that it is not an unrelated artist-authored driver, which Coaster Mixer deliberately preserves.
+- Duplicate a working binding before selecting another bone collection; each duplicate receives independent ownership.
+
+## Ride-camera framing is wrong
+
+- Check the mounted empty and its facing/axis preset first.
+- Adjust **Camera Offset** for the seat position and **Target Offset** for framing; **Look Ahead** controls route distance, not local Z height.
+- Camera shake is deterministic. Disable it temporarily to inspect the authored framing, then tune Fine Vibration and Arm Motion separately.
+
 ## A block cannot stop or dispatch correctly
 
 - Assign at least one suitable actuator to the block.
@@ -59,6 +80,10 @@ Use **Clear Baked Keys** from the current version of Coaster Mixer. It removes t
 A current standalone visual bake keeps train helpers, articulated mounts, wheel rotation, ride cameras, camera shake, and baked speed/G metrics running through native Blender animation. Live simulation, editing tools, overlays, and `cm_trigger()` driver calls still require the add-on.
 
 If animation stops with the add-on disabled, confirm that **Bake Simulation** was run with alpha.9 or newer and that generated **CM Generated - … Bake** Actions exist.
+
+## Generated helpers are hard to find
+
+Look under **Coaster Mixer Generated → CM Generated - &lt;coaster&gt;**. Train helpers, cameras, and wheelcarriers have separate child collections. Generated bake Actions use the **CM Generated - … Bake** prefix. User-authored payload meshes and armatures are intentionally not moved into this hierarchy.
 
 ## Current limitations
 

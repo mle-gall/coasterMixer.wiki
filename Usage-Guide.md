@@ -11,6 +11,14 @@ Coaster Mixer requires Blender 5.0 or newer.
 
 For a development checkout, copy or symlink the `coaster_mixer` directory into Blender's `scripts/addons` directory and enable the add-on.
 
+The sidebar is organized into five workflow tabs:
+
+- **Track** — root, route pieces, banking, and reset/setup utilities;
+- **Train** — physical model, rig/mount setup, wheels, and ride cameras;
+- **Hardware** — selected-piece actuators, sensors, and connections;
+- **Blocks** — occupancy groups, assigned hardware, templates, and control graphs;
+- **Sim** — start position, overlays, diagnostics, metrics, playback, and baking.
+
 ## 2. Prepare the track curve
 
 Create a coaster-shaped Curve in Blender or import one from another design tool. Coaster Mixer currently reads only its first spline; Bezier curves receive the add-on's full interpolated sampling path.
@@ -104,8 +112,9 @@ In **Train**, set the physical model first, then create or attach followers.
 ### Create car mounts
 
 1. Click **Create Cars**.
-2. Choose the number of cars, spacing, and first offset.
-3. Parent each visual car object to the matching generated empty.
+2. Choose the number of cars and each car’s length/gap.
+3. Decide whether to set the physical train length and resize a station ending at the route seam. The dialog previews both resulting lengths.
+4. Parent each visual car object to the matching generated empty.
 
 Offsets are distances behind the train front. A negative offset places a helper ahead of it.
 
@@ -120,6 +129,8 @@ Select one or more Empty objects and click **Attach Selected Empties**. Edit eac
 - Use **Invert** for mirrored wheel sets. Use the duplicate button to copy a setup and change only its bone collection.
 
 Generated train, camera, and wheelcarrier helpers appear under **Coaster Mixer Generated → CM Generated - &lt;coaster&gt;** in the Outliner.
+
+For detailed axis presets, articulated placement, IK roles, wheel-driver ownership, and cleanup behavior, see **[Train Rigging and Cameras](Train-Rigging-and-Cameras)**.
 
 ## 10. Create a ride camera
 
@@ -150,3 +161,5 @@ When the live result is correct:
 Baking uses the same cached trajectory as live playback. Generated Actions are clearly named **CM Generated - … Bake**. Speed and G-force values are keyed as scene custom properties, while trigger events are written as `cm:` timeline markers.
 
 Trigger drivers that call `cm_trigger()` still require Coaster Mixer; standalone trigger conversion is not part of this bake yet. After re-enabling the add-on, use **Clear Baked Keys** to remove generated animation, restore wheel drivers, rebuild the trajectory, and resume live simulation at the current frame.
+
+For the complete metrics, force-overlay, cache, bake, and restore model, see **[Simulation and Baking](Simulation-and-Baking)**.

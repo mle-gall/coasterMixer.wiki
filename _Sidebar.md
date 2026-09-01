@@ -3,6 +3,8 @@
 - [Home](Home)
 - [Feature Rundown](Feature-Rundown)
 - [Usage Guide](Usage-Guide)
+- [Train Rigging and Cameras](Train-Rigging-and-Cameras)
+- [Simulation and Baking](Simulation-and-Baking)
 - [Troubleshooting and Limitations](Troubleshooting-and-Limitations)
 
 ---

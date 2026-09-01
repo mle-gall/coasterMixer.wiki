@@ -79,6 +79,8 @@ The root owns the train's physical settings:
 - rolling resistance, including curvature-loaded wheel force;
 - aerodynamic drag coefficient and frontal area.
 
+See **[Train Rigging and Cameras](Train-Rigging-and-Cameras)** for mount placement modes, axis presets, IK attachment, wheel helpers, wheel-spin ownership, and the generated Outliner hierarchy.
+
 ## Ride cameras
 
 After at least two car followers exist, Coaster Mixer can create a ride camera mounted to a car and aimed at a route-driven look-ahead target. Camera controls include:
@@ -91,6 +93,8 @@ After at least two car followers exist, Coaster Mixer can create a ride camera m
 
 Shake details are shown only while shake is enabled. Each ride camera can be deleted from its header; deletion removes its managed look-ahead helper without touching the mounted car.
 
+Camera shake combines high-frequency travel/speed vibration with slower load-driven arm motion. Both camera framing and shake are deterministic and included in standalone bakes.
+
 ## Deterministic simulation and baking
 
 The first timeline frame is simulation time zero: the train begins at **Start Position** with zero speed. Each later frame advances by one scene-frame interval. Results are cached, so backward scrubbing and repeated playback return the same state.
@@ -101,6 +105,8 @@ When the quantized state repeats on a circuit, Coaster Mixer detects the cycle a
 
 Trigger events are still written as `cm:` timeline markers, but arbitrary drivers that call `cm_trigger()` require the add-on and are not converted by the standalone visual bake. **Clear Baked Keys** removes Coaster Mixer’s generated curves, restores managed wheel drivers, rebuilds the trajectory, and resumes live simulation.
 
+See **[Simulation and Baking](Simulation-and-Baking)** for cache behavior, startup diagnostics, keyed metrics, generated Actions, and the complete clear/restore lifecycle.
+
 ## Viewport feedback
 
-Optional overlays display actuator spans, braking influence, block occupancy and hold points, sensors, the simulation start cursor, and selected control-node influence. Overlays can be hidden during playback to improve viewport performance.
+Optional overlays display actuator spans, braking influence, block occupancy and hold points, sensors, the simulation start cursor, selected control-node influence, and route-wide vertical/lateral force spikes. Force overlays use the simulated speed profile and expose sampling, scale, direction, and color/length clamp controls. Overlays can be hidden during playback to improve viewport performance.

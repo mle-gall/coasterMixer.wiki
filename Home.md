@@ -6,6 +6,8 @@ Coaster Mixer is a Blender 5.x add-on for turning Blender curves into a connecte
 
 - **[Usage Guide](Usage-Guide)** — install the add-on and build a working coaster from a curve.
 - **[Feature Rundown](Feature-Rundown)** — understand track pieces, switches, actuators, blocks, sensors, train followers, cameras, and simulation.
+- **[Train Rigging and Cameras](Train-Rigging-and-Cameras)** — create or attach standard/articulated trains, configure wheel systems, and author ride cameras.
+- **[Simulation and Baking](Simulation-and-Baking)** — understand deterministic playback, force metrics/overlays, and add-on-free visual baking.
 - **[Troubleshooting and Limitations](Troubleshooting-and-Limitations)** — diagnose common setup problems and review current constraints.
 
 ## The basic workflow
