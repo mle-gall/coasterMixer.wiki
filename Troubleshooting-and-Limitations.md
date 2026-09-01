@@ -50,6 +50,16 @@ Check that the sensor or block graph reaches its Trigger action, and that its sp
 
 The trajectory is cached from timeline time zero. Most relevant edits invalidate it automatically; **Recompute Simulation** explicitly rebuilds the preview when in doubt. Baked keys override live train-front motion until **Clear Baked Keys** is used.
 
+## A cleared bake leaves the train stopped
+
+Use **Clear Baked Keys** from the current version of Coaster Mixer. It removes the standalone curves, restores wheel drivers, re-enables simulation, and rebuilds the trajectory at the current frame. If the file was baked with an older alpha, update the add-on first, then clear the bake again.
+
+## What works with the add-on disabled
+
+A current standalone visual bake keeps train helpers, articulated mounts, wheel rotation, ride cameras, camera shake, and baked speed/G metrics running through native Blender animation. Live simulation, editing tools, overlays, and `cm_trigger()` driver calls still require the add-on.
+
+If animation stops with the add-on disabled, confirm that **Bake Simulation** was run with alpha.9 or newer and that generated **CM Generated - … Bake** Actions exist.
+
 ## Current limitations
 
 - Blender 5.0 or newer is required.
@@ -59,6 +69,7 @@ The trajectory is cached from timeline time zero. Most relevant edits invalidate
 - The route walk is capped at 64 pieces as a safety limit.
 - Trajectory discovery has a 20,000-frame safety limit before it falls back to available wrap/stop behavior.
 - Data structures and Python APIs may change between releases.
+- Standalone visual baking does not convert arbitrary `cm_trigger()` driver consumers; trigger markers are retained for manual/native animation workflows.
 
 ## Safe reset
 

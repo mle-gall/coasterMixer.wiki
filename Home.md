@@ -14,9 +14,9 @@ Coaster Mixer is a Blender 5.x add-on for turning Blender curves into a connecte
 2. Choose a curve as the coaster **Root**.
 3. Add track actuators and connect additional curve pieces.
 4. Create blocks and assign ride-control graphs where controlled behavior is needed.
-5. Create follower empties, then parent the train car models to them.
+5. Create car mounts or attach an existing standard/IK train rig, then configure optional wheel carriers and wheel-spin bindings.
 6. Enable the simulation and play or scrub the timeline.
-7. Optionally create a ride camera and bake the simulation to keyframes.
+7. Optionally create a ride camera and create a standalone visual bake for rendering or playback without the add-on enabled.
 
 Coaster Mixer currently uses the first spline of each Curve object. Distances and speeds use meters and meters per second.
 

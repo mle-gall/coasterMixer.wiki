@@ -4,7 +4,7 @@
 
 Coaster Mixer requires Blender 5.0 or newer.
 
-1. Download the versioned extension ZIP from the project's GitHub Actions build artifacts.
+1. Download the versioned extension ZIP from the project’s latest GitHub release.
 2. In Blender, open **Edit → Preferences → Extensions**.
 3. Choose **Install from Disk** and select `coaster_mixer-<version>.zip`.
 4. Open a 3D View, press **N**, and choose the **Coaster** tab.
@@ -101,7 +101,7 @@ Keep channel names consistent and avoid renaming them after setting up drivers.
 
 In **Train**, set the physical model first, then create or attach followers.
 
-### Create followers
+### Create car mounts
 
 1. Click **Create Cars**.
 2. Choose the number of cars, spacing, and first offset.
@@ -111,13 +111,21 @@ Offsets are distances behind the train front. A negative offset places a helper 
 
 ### Attach an existing rig
 
-Select one or more Empty objects and click **Attach Selected**. Edit each follower's meter offset in the panel. You can also assign a dedicated **Driven Empty** and click **Attach Driven Empty** for a root rig control.
+Select one or more Empty objects and click **Attach Selected Empties**. Edit each mount’s spacing in the panel. For an articulated rig, choose articulated placement so trailing mounts preserve coupler distance in world space. **Attach IK Chain Train** supports a lead controller plus trailing IK targets.
+
+### Add wheel helpers and spin
+
+- Enable **Wheelcarrier Helpers** to create symmetric left/right attachment empties for every main mount. Configure their lateral, longitudinal, and vertical offsets, then parent wheelcarrier payloads as needed.
+- Under **Wheel Spin Drivers**, add a binding, select the wheel armature and a bone collection containing one wheel bone per wheel, then enter the physical wheel diameter and rotation axis.
+- Use **Invert** for mirrored wheel sets. Use the duplicate button to copy a setup and change only its bone collection.
+
+Generated train, camera, and wheelcarrier helpers appear under **Coaster Mixer Generated → CM Generated - &lt;coaster&gt;** in the Outliner.
 
 ## 10. Create a ride camera
 
 Create at least two car followers, then open **Train → Ride Cameras** and click **Create Ride Camera**. Choose its height, look-ahead distance, lens, and whether it becomes the active scene camera.
 
-After creation, choose a mounted car, refine the seat offset and target height, and optionally enable camera shake.
+After creation, choose a mounted car, refine the seat and look-ahead target XYZ offsets, and optionally enable camera shake. Shake frequency, vibration, and arm-motion controls appear only while shake is enabled. Use the camera header’s **X** button to delete a ride camera and its managed target.
 
 ## 11. Preview the simulation
 
@@ -137,6 +145,8 @@ When the live result is correct:
 
 1. Set the desired scene preview or frame range shown in the Bake box.
 2. Click **Bake Simulation**.
-3. Render or continue animating with the baked train-front keys.
+3. Render, play, or continue animating with the native standalone curves. The visual coaster—including train mounts, articulated helpers, wheel spin, ride cameras, camera shake, and baked metrics—continues working if the add-on is disabled.
 
-Baking uses the same cached trajectory as live playback and writes trigger events as `cm:` timeline markers. Use **Clear Baked Keys** before returning to live simulation or changing the ride program.
+Baking uses the same cached trajectory as live playback. Generated Actions are clearly named **CM Generated - … Bake**. Speed and G-force values are keyed as scene custom properties, while trigger events are written as `cm:` timeline markers.
+
+Trigger drivers that call `cm_trigger()` still require Coaster Mixer; standalone trigger conversion is not part of this bake yet. After re-enabling the add-on, use **Clear Baked Keys** to remove generated animation, restore wheel drivers, rebuild the trajectory, and resume live simulation at the current frame.

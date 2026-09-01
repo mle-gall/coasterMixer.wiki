@@ -67,7 +67,11 @@ This can drive lights, gates, effects, visibility, or other animatable propertie
 
 ## Train rigging
 
-Coaster Mixer can create a chain of car follower empties with spacing measured along the route. Parent each car model to its corresponding empty. Existing selected empties can also be attached, and their offsets remain editable in the **Train** panel.
+Coaster Mixer can create a chain of car-mount empties with spacing measured along the route, attach selected empties, or import an articulated/IK train setup. Standard mounts can follow route distance directly or preserve coupler distance in world space for articulated trains. Mount axes, reversal, height, and individual car spacing remain editable in the **Train** panel.
+
+Optional wheelcarrier helpers create symmetric left/right attachment empties for every main train mount. Wheel-spin bindings drive all pose bones in a selected armature bone collection from cumulative train travel. A binding stores its wheel diameter, local Euler axis, and rotation direction; duplicate a binding to reuse those settings with another bone collection. Removing or changing a binding restores the bones’ authored base rotations.
+
+Coaster Mixer–owned helpers are organized below **Coaster Mixer Generated**, with per-coaster **Train Rig**, **Cameras**, and **Wheelcarriers** collections. User-authored meshes, payload objects, and armatures stay in their existing collections.
 
 The root owns the train's physical settings:
 
@@ -82,8 +86,10 @@ After at least two car followers exist, Coaster Mixer can create a ride camera m
 - mounted car;
 - local XYZ seat offset;
 - lens and look-ahead distance;
-- target height;
+- local XYZ look-ahead target offset;
 - deterministic speed- and G-driven shake.
+
+Shake details are shown only while shake is enabled. Each ride camera can be deleted from its header; deletion removes its managed look-ahead helper without touching the mounted car.
 
 ## Deterministic simulation and baking
 
@@ -91,7 +97,9 @@ The first timeline frame is simulation time zero: the train begins at **Start Po
 
 When the quantized state repeats on a circuit, Coaster Mixer detects the cycle and loops it with constant-time lookups. Open routes stop at their final piece.
 
-**Bake Simulation** writes the same train-front trajectory used by live playback to linear keyframes and adds trigger markers. **Clear Baked Keys** returns control to the live simulation.
+**Bake Simulation** creates native Blender animation for train and articulated helper transforms, wheel-bone rotations, ride-camera placement and shake, cumulative travel, and speed/G-force metrics. Generated Actions use a **CM Generated - … Bake** name. The visual result continues to play and render when Coaster Mixer is disabled.
+
+Trigger events are still written as `cm:` timeline markers, but arbitrary drivers that call `cm_trigger()` require the add-on and are not converted by the standalone visual bake. **Clear Baked Keys** removes Coaster Mixer’s generated curves, restores managed wheel drivers, rebuilds the trajectory, and resumes live simulation.
 
 ## Viewport feedback
 
