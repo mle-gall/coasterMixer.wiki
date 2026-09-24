@@ -101,3 +101,16 @@ Look under **Coaster Mixer Generated → CM Generated - &lt;coaster&gt;**. Train
 **Reset & Utilities → Clear / Reset Curve Setup…** removes Coaster Mixer actuators, sensors, blocks, control graphs, and outgoing connections from the target curve. This is destructive to authored setup data, so save a backup or duplicate the curve first.
 
 When reporting a bug, include the Blender version, exact reproduction steps, and a minimal `.blend` file when possible.
+
+
+## Alpha Track Design
+
+- Reload the add-on or restart Blender after installing an update; already loaded Python is not replaced automatically.
+- The old Layout tab is retired. Use **N → Track**.
+- For earlier noisy or densely keyed Force nodes, use **Recapture Incoming Forces**. It replaces current curve edits and supports Undo.
+- Force capture uses spatial smoothing over approximately 2 m. Sub-span kinks may be softened in this provisional measurement.
+- Force curves modify a local influence zone in layer order; final geometry may not exactly meet the edited targets.
+- Automatic captured-F-curve reconciliation to connected speeds and verified ASTM class tables are not implemented.
+- The operational route uses the first spline of each piece; separate additional design elements before connecting them.
+
+See [Track Design](Track-Design) and [Connecting Design Figures](Connecting-Design-Figures).

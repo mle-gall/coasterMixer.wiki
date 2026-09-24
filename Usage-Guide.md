@@ -19,9 +19,11 @@ The sidebar is organized into five workflow tabs:
 - **Blocks** — occupancy groups, assigned hardware, templates, and control graphs;
 - **Sim** — start position, overlays, diagnostics, metrics, playback, and baking.
 
+The separate **Track** sidebar category contains the new [alpha Track Design editor](Track-Design). It replaces the retired Layout prototype tab. The five workflow tabs above are inside the Coaster panel.
+
 ## 2. Prepare the track curve
 
-Create a coaster-shaped Curve in Blender or import one from another design tool. Coaster Mixer currently reads only its first spline; Bezier curves receive the add-on's full interpolated sampling path.
+Create a figure in [Track Design](Track-Design), model a coaster-shaped Curve in Blender, or import one from another design tool. Coaster Mixer currently reads only its first spline; Bezier curves receive the add-on's full interpolated sampling path.
 
 Apply or deliberately account for object transforms before detailed setup. Coaster Mixer samples the curve in world space, and all authored positions are measured in meters along the piece.
 
@@ -163,3 +165,7 @@ Baking uses the same cached trajectory as live playback. Generated Actions are c
 Trigger drivers that call `cm_trigger()` still require Coaster Mixer; standalone trigger conversion is not part of this bake yet. After re-enabling the add-on, use **Clear Baked Keys** to remove generated animation, restore wheel drivers, rebuild the trajectory, and resume live simulation at the current frame.
 
 For the complete metrics, force-overlay, cache, bake, and restore model, see **[Simulation and Baking](Simulation-and-Baking)**.
+
+## Speed units
+
+Choose **m/s** or **km/h** in Coaster Mixer add-on preferences. Bare inputs use the chosen unit. Explicit suffixes such as `20 ms` or `72 kmh` are converted automatically.

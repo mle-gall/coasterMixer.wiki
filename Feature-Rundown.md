@@ -1,5 +1,14 @@
 # Feature Rundown
 
+## Alpha track design
+
+The **Track** sidebar adds direct editing of resulting track geometry, Location/
+Bearing/Bank/Radius/Force nodes, influence layers, Bézier force and roll editors,
+provisional entry speeds, wireframe tube guides, and explicit station attachment.
+Its dependency browser updates as nodes and influence zones move. Overlapping
+viewport labels stack. The old Layout tab is retired.
+See [Track Design](Track-Design) for the workflow and current limitations.
+
 ## Curve-based track graph
 
 Every Blender Curve object can be a track piece. A piece can connect from either its start or end to either end of another piece. Entering a target at its end traverses that piece in reverse, including its forward direction and bank sign.
