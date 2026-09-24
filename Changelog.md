@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.0-alpha.12
+
+This maintenance alpha clarifies the track-authoring workflow and streamlines development packaging.
+
+- Document complete track authoring, with disconnected figures as an optional workflow.
+- Update the Track Design guide and release documentation.
+- Build and install only the Coaster Mixer extension during local development.
+
+Install `coaster_mixer-0.3.0-alpha.12.zip` through Blender’s Install from Disk.
+
 ## 0.3.0-alpha.11
 
 This alpha introduces integrated track design inside Coaster Mixer.

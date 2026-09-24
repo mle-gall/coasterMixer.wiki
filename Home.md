@@ -2,7 +2,7 @@
 
 Coaster Mixer is a Blender 5.x add-on for turning Blender curves into a connected, animated rollercoaster. It combines track authoring, ride-control logic, deterministic physics, train rigging, and ride cameras in the **Coaster** tab, with the integrated alpha designer in the **Track** tab of the 3D View sidebar.
 
-Current release: **[v0.3.0-alpha.11](https://github.com/mle-gall/coasterMixer/releases/tag/v0.3.0-alpha.11)** — integrated track design, modifier layers, and force-curve editing. See the [changelog](Changelog).
+Current release: **[v0.3.0-alpha.12](https://github.com/mle-gall/coasterMixer/releases/tag/v0.3.0-alpha.12)** — track-authoring documentation and development packaging cleanup. See the [changelog](Changelog).
 
 ## Start here
 
