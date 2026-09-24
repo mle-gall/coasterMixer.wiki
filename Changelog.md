@@ -6,14 +6,14 @@ This alpha introduces integrated track design inside Coaster Mixer.
 
 ### Highlights
 
-- Build disconnected figures and extend their evaluated endpoints from the Track panel or Shift+A.
+- Author coaster tracks section by section and extend their evaluated endpoints from the Track panel or Shift+A.
 - Shape the resulting curve with Location, Bearing, Bank, Radius, and Force nodes; control local influence, falloff, strength, and modifier order.
 - Browse collapsible Node Layers with automatic overlap grouping, direct Add/Delete controls, multi-selection, and stacked viewport labels.
 - Capture incoming forces into sparse, smooth Bézier F-curves and edit forces and roll in separate Graph Editor views. Capture uses stable distance-based measurement and error-bounded key reduction.
 - Preview wireframe bi-, tri-, and quadri-tube track guides, with gauge, backbone height, and optional red-right/green-left colors.
 - Set provisional entry speeds for isolated figures and choose m/s or km/h for speed inputs and displays.
-- Explicitly attach finished figures to a coaster, create a station run when no predecessor exists, and check connections against configured design profiles.
-- Retire the old standalone Layout sidebar and mark Track Design as an alpha feature.
+- Explicitly attach authored track to ride simulation, create a station run when no predecessor exists, and check connections against configured design profiles.
+- Mark Track Design as an alpha feature.
 
 ### Fixes and compatibility
 
@@ -21,7 +21,7 @@ This alpha introduces integrated track design inside Coaster Mixer.
 - Preserve existing geometry while extending moved endpoints and shift hardware by the added evaluated distance.
 - Keep the source track selectable while displaying and editing the evaluated result.
 - Preserve node identity, selection, force references, and modifier order across edits and save/load.
-- Keep legacy Layout data/operators and older force-section data readable.
+- Keep older force-section data readable.
 
 ### Current limitations
 

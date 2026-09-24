@@ -19,11 +19,11 @@ The sidebar is organized into five workflow tabs:
 - **Blocks** — occupancy groups, assigned hardware, templates, and control graphs;
 - **Sim** — start position, overlays, diagnostics, metrics, playback, and baking.
 
-The separate **Track** sidebar category contains the new [alpha Track Design editor](Track-Design). It replaces the retired Layout prototype tab. The five workflow tabs above are inside the Coaster panel.
+The separate **Track** sidebar category contains the new [alpha Track Design editor](Track-Design). The five workflow tabs above are inside the Coaster panel.
 
 ## 2. Prepare the track curve
 
-Create a figure in [Track Design](Track-Design), model a coaster-shaped Curve in Blender, or import one from another design tool. Coaster Mixer currently reads only its first spline; Bezier curves receive the add-on's full interpolated sampling path.
+Author a track in [Track Design](Track-Design), model a coaster-shaped Curve in Blender, or import one from another design tool. Coaster Mixer currently reads only its first spline; Bezier curves receive the add-on's full interpolated sampling path.
 
 Apply or deliberately account for object transforms before detailed setup. Coaster Mixer samples the curve in world space, and all authored positions are measured in meters along the piece.
 

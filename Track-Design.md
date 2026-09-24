@@ -1,10 +1,11 @@
 # Track Design (alpha)
 
 Track Design is integrated into Coaster Mixer under **3D View → N → Track**.
-An **ALPHA** notice appears at the top of the panel. The separate Layout prototype
-tab is retired; Coaster Layout is not required for this workflow.
+Author complete coaster tracks section by section, edit their resulting geometry,
+and optionally work on disconnected figures before connecting them into the track.
+An **ALPHA** notice appears at the top of the panel.
 
-## Build a figure
+## Build and edit a track
 
 1. Choose **Add Straight Element**, or **Shift+A → Add Track Segment**.
    With no selected endpoint, creation uses the 3D cursor. At a selected endpoint,
@@ -15,13 +16,14 @@ tab is retired; Coaster Layout is not required for this workflow.
 3. **Shift-click** to select several nodes. The active node is the main selection.
    **Add Node** inserts at the sole selected node, or halfway between the active
    node and its closest selected neighbor along the same element.
-4. Set an element's **Provisional Entry Speed** to design an isolated figure.
+4. Set an element's **Provisional Entry Speed** when working before operational
+   speeds are available, including on disconnected figures.
    This does not insert a drive, brake, or speed constraint.
 5. Extend either endpoint, add intermediate nodes, and tune their influence.
    Use **Ctrl+Alt+G** to slide a node along the track.
 6. Choose **Attach to Coaster** when ready for ride setup. When the start has no
    predecessor, attachment creates a straight station run behind the evaluated
-   start, using the selected station length. Creating a figure alone does not
+   start, using the selected station length. Creating track alone does not
    select it as the coaster root or create hardware.
 
 The generated track is used by Coaster Mixer's route and force overlays.

@@ -6,7 +6,7 @@ Current release: **[v0.3.0-alpha.11](https://github.com/mle-gall/coasterMixer/re
 
 ## Start here
 
-- **[Track Design (alpha)](Track-Design)** — shape figures with Location, Bearing, Bank, Radius, and Force layers before attaching them to a ride.
+- **[Track Design (alpha)](Track-Design)** — author and edit coaster tracks with Location, Bearing, Bank, Radius, and Force layers; optionally build disconnected figures.
 - **[Usage Guide](Usage-Guide)** — install the add-on and build a working coaster from a curve.
 - **[Feature Rundown](Feature-Rundown)** — understand track pieces, switches, actuators, blocks, sensors, train followers, cameras, and simulation.
 - **[Train Rigging and Cameras](Train-Rigging-and-Cameras)** — create or attach standard/articulated trains, configure wheel systems, and author ride cameras.

@@ -2,11 +2,12 @@
 
 ## Alpha track design
 
-The **Track** sidebar adds direct editing of resulting track geometry, Location/
+The **Track** sidebar supports authoring coaster tracks section by section,
+optional disconnected figures, and direct editing of resulting track geometry, Location/
 Bearing/Bank/Radius/Force nodes, influence layers, Bézier force and roll editors,
 provisional entry speeds, wireframe tube guides, and explicit station attachment.
 Its dependency browser updates as nodes and influence zones move. Overlapping
-viewport labels stack. The old Layout tab is retired.
+viewport labels stack.
 See [Track Design](Track-Design) for the workflow and current limitations.
 
 ## Curve-based track graph
